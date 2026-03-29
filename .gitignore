@@ -1,0 +1,31 @@
+--- SEGURIDAD Y PRIVACIDAD ---
+
+Ignorar archivos con contraseñas o configuraciones locales
+
+.env
+settings.json
+*.log
+
+--- PYTHON ---
+
+Ignorar carpetas temporales de Python
+
+pycache/
+*.pyc
+.ipynb_checkpoints/
+.streamlit/
+venv/
+env/
+
+--- DATOS ---
+
+Ignorar el archivo masivo de datos para no saturar GitHub
+
+ventas_masivas_dirty.csv
+
+--- SISTEMA ---
+
+Archivos basura de Windows y Mac
+
+.DS_Store
+Thumbs.db
