@@ -4,7 +4,7 @@ Este proyecto implementa un pipeline de datos de extremo a extremo (End-to-End) 
 
 🚀 Características Principales
 
-![Dashboard del Proyecto](reporte_final_retail.png)
+![Demo del Dashboard en Vivo interactivamente](retail_dashboard_demo.webp)
 
 Generación de Datos: Script para crear 5,000+ registros de ventas sintéticos con errores controlados para pruebas.
 
