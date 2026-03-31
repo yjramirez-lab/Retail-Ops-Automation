@@ -52,7 +52,6 @@ ciudad_seleccionada = st.sidebar.multiselect(
 df_filtrado = df[df["ciudad"].isin(ciudad_seleccionada)]
 # ... (debajo de donde defines df_filtrado)
 
-st.subheader("📈 Evolución de Ventas Mensuales")
 
 # --- PROCESAMIENTO DE TIEMPO ---
 # 1. Aseguramos que la fecha sea tipo datetime
