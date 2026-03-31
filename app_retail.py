@@ -11,18 +11,23 @@ load_dotenv()
 st.set_page_config(page_title="Dashboard Retail 2026", layout="wide")
 
 st.title("📊 Análisis Estratégico de Ventas - Proyecto Retail")
-st.markdown("Esta aplicación web consume datos en tiempo real de una base de datos PostgreSQL.")
+st.markdown("Esta aplicación web consume datos transaccionales en tiempo real.")
 
-# 2. Conexión a la Base de Datos segura
-url_object = URL.create(
-    drivername="postgresql",
-    username=os.getenv("DB_USER", "postgres"),
-    password=os.getenv("DB_PASS", ""),
-    host=os.getenv("DB_HOST", "localhost"),
-    port=int(os.getenv("DB_PORT", default=5432)),
-    database=os.getenv("DB_NAME", "postgres")
-)
-engine = create_engine(url_object)
+# 2. Conexión a la Base de Datos segura e híbrida
+USE_SQLITE = os.getenv("USE_SQLITE", "true").lower() == "true"
+
+if USE_SQLITE:
+    engine = create_engine('sqlite:///retail.db')
+else:
+    url_object = URL.create(
+        drivername="postgresql",
+        username=os.getenv("DB_USER", "postgres"),
+        password=os.getenv("DB_PASS", ""),
+        host=os.getenv("DB_HOST", "localhost"),
+        port=int(os.getenv("DB_PORT", 5432)),
+        database=os.getenv("DB_NAME", "postgres")
+    )
+    engine = create_engine(url_object)
 
 # 3. Extracción de Datos (Cambiamos la fuente a la tabla completa)
 @st.cache_data 
