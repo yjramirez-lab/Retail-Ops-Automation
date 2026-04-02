@@ -58,7 +58,7 @@ df_filtrado = df[df["ciudad"].isin(ciudad_seleccionada)]
 df_filtrado['fecha'] = pd.to_datetime(df_filtrado['fecha'])
 
 # 2. Agrupamos por mes usando el nombre real de la columna: 'total_venta'
-df_mensual = df_filtrado.resample('M', on='fecha')['total_venta'].sum().reset_index()
+df_mensual = df_filtrado.resample('ME', on='fecha')['total_venta'].sum().reset_index()
 
 # --- VISUALIZACIÓN ---
 st.subheader("📈 Evolución de Ventas Mensuales")
